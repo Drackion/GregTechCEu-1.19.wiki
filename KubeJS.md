@@ -38,3 +38,13 @@ GTCEuStartupEvents.registry('gtceu:machine', event => {
 ```
 
 ### Server Scripts
+Recipe Additions
+```js
+ServerEvents.recipes(event => {
+       event.recipes.gtceu.alloy_smelter('recipe_id')
+            .inputItems('gtceu:wire_single.copper', 'gtceu:wire_single.nickel')
+            .outputItems('2x gtceu:wire_single.cupronickel')
+            .duration(120)
+            .EUt(16)
+})
+```
