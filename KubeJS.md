@@ -30,3 +30,9 @@ GTCEuStartupEvents.registry('gtceu:recipeType', event => {
 	.setSound(GTSoundEntries.COOLING);
 })
 ```
+
+Machine Creation
+```js
+GTCEuStartupEvents.registry('gtceu:machine', event => {
+})
+```
