@@ -31,15 +31,10 @@ GTCEuStartupEvents.registry('gtceu:recipeType', event => {
 })
 ```
 
-Machine Creation
+Machine & Multiblock Creation
 ```js
 GTCEuStartupEvents.registry('gtceu:machine', event => {
-	event.create("test", "test_recipe_type", tier => 3200, GTValues.LV, GTValues.MV, GTValues.HV, GTValues.EV, GTValues.IV);
 })
 ```
 
-Multiblock Creation
-```js
-GTCEuStartupEvents.registry('gtceu:multiblock', event => {
-})
-```
+### Server Scripts
