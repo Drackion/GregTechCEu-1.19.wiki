@@ -11,7 +11,7 @@ event.create(27, 177, -1, null, 'test_element', 'test', false);
 Material Creation
 ```js
 GTCEuStartupEvents.registry('gtceu:material', event => {
-   event.create("mana_steel")
+   event.create("test")
         .ingot(1)
         .element(GTElements.get("test_element"))
         .color(0x2176ff).iconSet(GTMaterialIconSet.METALLIC)
@@ -22,7 +22,7 @@ GTCEuStartupEvents.registry('gtceu:material', event => {
 Recipe Type Creation
 ```js
 GTCEuStartupEvents.registry('gtceu:recipeType', event => {
-        event.create("greenhouse_recipe_type", "multiblock")
+        event.create("test_recipe_type", "multiblock")
 		.setEUIO("IN")
 		.setMaxIOSize(3, 4, 2, 0)
 		.setSlotOverlay(false, false, GuiTextures.SOLIDIFIER_OVERLAY)
@@ -34,5 +34,6 @@ GTCEuStartupEvents.registry('gtceu:recipeType', event => {
 Machine Creation
 ```js
 GTCEuStartupEvents.registry('gtceu:machine', event => {
+	event.create("test", "test_recipe_type", tier => 3200, GTValues.LV, GTValues.MV, GTValues.HV, GTValues.EV, GTValues.IV);
 })
 ```
