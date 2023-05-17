@@ -21,7 +21,7 @@ GTCEuStartupEvents.registry('gtceu:material', event => {
 
 Recipe Type Creation
 ```js
-GTCEuStartupEvents.registry('gtceu:recipetype', event => {
+GTCEuStartupEvents.registry('gtceu:recipe_type', event => {
         event.create("test_recipe_type", "multiblock")
 		.setEUIO("IN")
 		.setMaxIOSize(3, 4, 2, 0)
