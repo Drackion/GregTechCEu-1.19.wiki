@@ -46,7 +46,7 @@ Machine & Multiblock Creation
 ```js
 GTCEuStartupEvents.registry('gtceu:machine', event => {
 //steam
-
+       event.create("test_simple_steam_machine", "steam").recipeType(testType)
 //electric
        event.create("test_electric", 'simple')
             .recipeType('test_recipe_type')
