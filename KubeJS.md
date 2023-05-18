@@ -22,18 +22,57 @@ GTCEuStartupEvents.registry('gtceu:material', event => {
 Recipe Type Creation
 ```js
 GTCEuStartupEvents.registry('gtceu:recipe_type', event => {
-        event.create("test_recipe_type", "multiblock")
+        event.create("test_recipe_type")
+                .category('test')
 		.setEUIO("IN")
 		.setMaxIOSize(3, 4, 2, 0)
 		.setSlotOverlay(false, false, GuiTextures.SOLIDIFIER_OVERLAY)
 		.setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, FillDirection.LEFT_TO_RIGHT)
 	.setSound(GTSoundEntries.COOLING);
+
+    if (GTCEu.isCreateLoaded()) {
+        event.create("test_kinetic_recipe_type", "kinetic") // name, category
+            .setMaxIOSize(3, 1, 2, 1) // maxInputs, maxOutputs, maxFluidInputs, maxFluidOutputs
+            .setSlotOverlay(false, false, GuiTextures.DUST_OVERLAY)
+            .setSlotOverlay(true, false, GuiTextures.DUST_OVERLAY)
+            .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, FillDirection.LEFT_TO_RIGHT)
+            .setSound(GTSoundEntries.FIRE)
+            .setMaxConditions(1) // if you may add a rpm condition, it will help adjust JEI layout
+    }
 })
 ```
 
 Machine & Multiblock Creation
 ```js
 GTCEuStartupEvents.registry('gtceu:machine', event => {
+//steam
+
+//electric
+       event.create("test_electric", 'simple')
+            .recipeType('test_recipe_type')
+            .tankScalingFunction(tier => 3200)
+            .tiers(GTValues.LV, GTValues.MV, GTValues.HV, GTValues.EV, GTValues.IV);
+//multi
+     event.create("test_simple_multiblock", "multiblock")
+            .rotationState(RotationState.NON_Y_AXIS)
+            .recipeType(testType)
+            .appearanceBlock(GTBlocks.CASING_STAINLESS_CLEAN)
+            .pattern(definition => FactoryBlockPattern.start()
+                .aisle("BBB", "XXX", "XXX")
+                .aisle("BBB", "X#X", "XMX")
+                .aisle("BBB", "XSX", "XXX")
+                .where('S', Predicates.controller(Predicates.blocks(definition.get())))
+                .where('B', Predicates.blocks("minecraft:stone"))
+                .where('X', Predicates.blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()).setMinGlobalLimited(5)
+                    .or(Predicates.autoAbilities(definition.getRecipeType())))
+                .where('M', Predicates.abilities(PartAbility.MUFFLER).setExactLimit(1))
+                .where('#', Predicates.air())
+                .build())
+            .workableCasingRenderer("gtceu:block/casings/solid/machine_casing_clean_stainless_steel",
+                "gtceu:block/multiblock/implosion_compressor", false)
+            .register();
+
+
 })
 ```
 
