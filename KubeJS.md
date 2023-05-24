@@ -25,7 +25,7 @@ GTCEuStartupEvents.registry('gtceu:recipe_type', event => {
         event.create("test_recipe_type")
                 .category('test')
 		.setEUIO("IN")
-		.setMaxIOSize(3, 4, 2, 0)
+		.setMaxIOSize(3, 4, 2, 0) //Min Input, Max Output, Min Fluid Input, Max Fluid Input
 		.setSlotOverlay(false, false, GuiTextures.SOLIDIFIER_OVERLAY)
 		.setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, FillDirection.LEFT_TO_RIGHT)
 	.setSound(GTSoundEntries.COOLING);
