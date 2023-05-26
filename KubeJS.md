@@ -16,7 +16,7 @@ GTCEuStartupEvents.registry('gtceu:material', event => {
         .element(GTElements.get("test_element"))
         .color(0x2176ff).iconSet(GTMaterialIconSet.METALLIC)
         .flags(GTMaterialFlags.GENERATE_PLATE, GTMaterialFlags.GENERATE_ROD, GTMaterialFlags.GENERATE_FRAME)
-    .buildAndRegister();
+})
 ```
 
 Recipe Type Creation
