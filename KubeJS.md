@@ -1,14 +1,13 @@
-## GTCEU Kubejs Scripts
-### Startup Scripts
+## Startup Scripts
 
-Element Creation
+### Element Creation
 ```js
 GTCEuStartupEvents.registry('gtceu:element', event => {
 event.create(27, 177, -1, null, 'test_element', 'test', false);
 })
 ```
 
-Material Creation
+### Material Creation
 ```js
 GTCEuStartupEvents.registry('gtceu:material', event => {
    event.create("test")
@@ -19,7 +18,7 @@ GTCEuStartupEvents.registry('gtceu:material', event => {
 })
 ```
 
-Recipe Type Creation
+### Recipe Type Creation
 ```js
 GTCEuStartupEvents.registry('gtceu:recipe_type', event => {
         event.create("test_recipe_type")
@@ -42,7 +41,7 @@ GTCEuStartupEvents.registry('gtceu:recipe_type', event => {
 })
 ```
 
-Machine & Multiblock Creation
+### Machine & Multiblock Creation
 ```js
 GTCEuStartupEvents.registry('gtceu:machine', event => {
 //steam
@@ -76,8 +75,8 @@ GTCEuStartupEvents.registry('gtceu:machine', event => {
 })
 ```
 
-### Server Scripts
-Recipe Additions
+## Server Scripts
+### Recipe Additions
 ```js
 ServerEvents.recipes(event => {
 
