@@ -60,6 +60,7 @@ GTCEuStartupEvents.registry('gtceu:material', event => {
 * SAND
 * SHINY
 * WOOD
+* Custom Icon Sets are possible
 
 ### Recipe Type Creation
 ```js
