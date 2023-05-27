@@ -17,7 +17,7 @@ GTCEuStartupEvents.registry('gtceu:material', event => {
         .flags(GTMaterialFlags.GENERATE_PLATE, GTMaterialFlags.GENERATE_ROD, GTMaterialFlags.GENERATE_FRAME)
 })
 ```
-**Possible Flags**
+**Material Flags**
 * GENERATE_BOLT_SCREW
 * GENERATE_DENSE
 * GENERATE_FINE_WIRE
@@ -34,6 +34,32 @@ GTCEuStartupEvents.registry('gtceu:material', event => {
 * GENERATE_SMALL_GEAR
 * GENERATE_SPRING
 * GENERATE_SMALL_SPRING
+
+**Icon Sets**
+* BRIGHT
+* CERTUS
+* DIAMOND
+* DULL
+* EMERALD
+* FINE
+* FLINT
+* FLUID
+* GAS
+* GEM_HORIZONTAL
+* GEM_VERTICAL
+* GLASS
+* LAPIS
+* LIGNITE
+* MAGNETIC
+* METALLIC
+* NETHERSTAR
+* OPAL
+* QUARTZ
+* ROUGH
+* RUBY
+* SAND
+* SHINY
+* WOOD
 
 ### Recipe Type Creation
 ```js
