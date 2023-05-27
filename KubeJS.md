@@ -62,16 +62,16 @@ GTCEuStartupEvents.registry('gtceu:recipe_type', event => {
 ```js
 GTCEuStartupEvents.registry('gtceu:machine', event => {
 //steam
-       event.create("test_simple_steam_machine", "steam").recipeType(testType)
+       event.create("test_simple_steam_machine", "steam").recipeType("test_recipe_type")
 //electric
-       event.create("test_electric", 'simple')
-            .recipeType('test_recipe_type')
+       event.create("test_electric", "simple")
+            .recipeType("test_recipe_type")
             .tankScalingFunction(tier => 3200)
             .tiers(GTValues.LV, GTValues.MV, GTValues.HV, GTValues.EV, GTValues.IV);
 //multi
      event.create("test_simple_multiblock", "multiblock")
             .rotationState(RotationState.NON_Y_AXIS)
-            .recipeType(testType)
+            .recipeType("test_recipe_type")
             .appearanceBlock(GTBlocks.CASING_STAINLESS_CLEAN)
             .pattern(definition => FactoryBlockPattern.start()
                 .aisle("BBB", "XXX", "XXX")
