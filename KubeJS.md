@@ -3,9 +3,21 @@
 ### Element Creation
 ```js
 GTCEuStartupEvents.registry('gtceu:element', event => {
-event.create(27, 177, -1, null, 'test_element', 'test', false);
+   event.create(27, 177, -1, null, 'test_element', 'test', false);
 })
 ```
+
+### Custom Icon Sets
+```js
+GTCEuStartupEvents.registry('gtceu:material_icon_set', event => {
+   event.create('infinity').parent(GTMaterialIconSet.SHINY)
+})
+```
+**Kubejs Items:**   
+`kubejs\assets\gtceu\textures\item\material_sets\testiconset\`   
+`kubejs\assets\gtceu\models\item\material_sets\testiconset\`   
+**Kubejs Blocks/Frames:**    
+`kubejs\assets\gtceu\textures\block\material_sets\testiconset\`
 
 ### Material Creation
 ```js
@@ -60,7 +72,7 @@ GTCEuStartupEvents.registry('gtceu:material', event => {
 * SAND
 * SHINY
 * WOOD
-* Custom Icon Sets are possible
+* Custom Icon Sets
 
 ### Recipe Type Creation
 ```js
