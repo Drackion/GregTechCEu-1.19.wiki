@@ -10,14 +10,14 @@ GTCEuStartupEvents.registry('gtceu:element', event => {
 ### Custom Icon Sets
 ```js
 GTCEuStartupEvents.registry('gtceu:material_icon_set', event => {
-   event.create('infinity').parent(GTMaterialIconSet.SHINY)
+   event.create('test').parent(GTMaterialIconSet.SHINY)
 })
 ```
 **Kubejs Items:**   
-`kubejs\assets\gtceu\textures\item\material_sets\testiconset\`   
-`kubejs\assets\gtceu\models\item\material_sets\testiconset\`   
+`kubejs\assets\gtceu\textures\item\material_sets\test\`   
+`kubejs\assets\gtceu\models\item\material_sets\test\`   
 **Kubejs Blocks/Frames:**    
-`kubejs\assets\gtceu\textures\block\material_sets\testiconset\`
+`kubejs\assets\gtceu\textures\block\material_sets\test\`
 
 ### Material Creation
 ```js
