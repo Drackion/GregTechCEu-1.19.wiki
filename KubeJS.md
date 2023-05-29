@@ -3,7 +3,7 @@
 ### Element Creation
 ```js
 GTCEuStartupEvents.registry('gtceu:element', event => {
-   event.create(27, 177, -1, null, 'test_element', 'test', false);
+   event.create('test_element', 27, 177, -1, null, 'test', false);
 })
 ```
 
