@@ -45,7 +45,7 @@ GTCEuStartupEvents.registry('gtceu:material', event => {
 * GENERATE_ROUND
 * GENERATE_SMALL_GEAR
 * GENERATE_SPRING
-* GENERATE_SMALL_SPRING
+* GENERATE_SPRING_SMALL
 
 **Icon Sets**
 * BRIGHT
