@@ -131,6 +131,24 @@ GTCEuStartupEvents.registry('gtceu:machine', event => {
 })
 ```
 
+### Coil Creation
+```js
+StartupEvents.registry('block', event => {
+    event.create('infinity_coil_block', 'gtceu:coil')
+        .temperature(100)
+        .level(0)
+        .energyDiscount(0)
+        .tier(10)
+        .coilMaterial(GTMaterials.get('infinity'))
+        .texture('kubejs:block/example_block')
+        .tagBlock('forge:mineable/wrench')
+        .hardness(5)
+        .requiresTool(true)
+        .material('metal')
+        .model('kubejs:block/example_block')
+})
+```
+
 ## Server Scripts
 ### Recipe Additions
 ```js
