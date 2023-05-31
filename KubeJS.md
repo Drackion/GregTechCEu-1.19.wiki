@@ -80,14 +80,14 @@ GTCEuStartupEvents.registry('gtceu:recipe_type', event => {
         event.create("test_recipe_type")
                 .category('test') //Used in the GTlib / LDlib Recipe type ui editor
 		.setEUIO("IN")
-		.setMaxIOSize(3, 4, 2, 0) //Min Input, Max Output, Min Fluid Input, Max Fluid Input
+		.setMaxIOSize(3, 4, 2, 0) //Min Input Slots, Max Output Slots, Min Fluid Input Slots, Max Fluid Input Slots
 		.setSlotOverlay(false, false, GuiTextures.SOLIDIFIER_OVERLAY)
 		.setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, FillDirection.LEFT_TO_RIGHT)
 	.setSound(GTSoundEntries.COOLING);
 
     if (GTCEu.isCreateLoaded()) {
         event.create("test_kinetic_recipe_type", "kinetic") // name, category
-            .setMaxIOSize(3, 1, 2, 1) // maxInputs, maxOutputs, maxFluidInputs, maxFluidOutputs
+            .setMaxIOSize(3, 1, 2, 1) 
             .setSlotOverlay(false, false, GuiTextures.DUST_OVERLAY)
             .setSlotOverlay(true, false, GuiTextures.DUST_OVERLAY)
             .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, FillDirection.LEFT_TO_RIGHT)
