@@ -151,6 +151,7 @@ StartupEvents.registry('block', event => {
 
 ###Custom Ore "Stone" Types
 ```js
+GTCEuStartupEvents.registry('gtceu:tag_prefix', event => {
    event.create('bedrock', 'ore')
         .stateSupplier(() => Blocks.BEDROCK.defaultBlockState())
         .material(Material.STONE)
@@ -159,6 +160,7 @@ StartupEvents.registry('block', event => {
         .unificationEnabled(true)
         .materialIconType(GTMaterialIconType.ore)
         .generationCondition(ItemGenerationCondition.hasOreProperty);
+})
 ```
 
 ## Server Scripts
