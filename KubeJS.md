@@ -167,9 +167,6 @@ GTCEuStartupEvents.registry('gtceu:tag_prefix', event => {
 ### Recipe Additions
 ```js
 ServerEvents.recipes(event => {
-
-//Note if on v1.0.3 use:event.recipes.gtceu.gt_recipe_serializer('alloy_smelter', 'recipe_id') instead      
-
 event.recipes.gtceu.alloy_smelter('recipe_id')             
             .inputItems('gtceu:wire_single.copper', 'gtceu:wire_single.nickel')
             .outputItems('2x gtceu:wire_single.cupronickel')
