@@ -149,6 +149,18 @@ StartupEvents.registry('block', event => {
 })
 ```
 
+###Custom Ore "Stone" Types
+```js
+   event.create('bedrock', 'ore')
+        .stateSupplier(() => Blocks.BEDROCK.defaultBlockState())
+        .material(Material.STONE)
+        .color(MaterialColor.STONE)
+        .sound(SoundType.STONE)
+        .unificationEnabled(true)
+        .materialIconType(GTMaterialIconType.ore)
+        .generationCondition(ItemGenerationCondition.hasOreProperty);
+```
+
 ## Server Scripts
 ### Recipe Additions
 ```js
