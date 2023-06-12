@@ -167,9 +167,15 @@ GTCEuStartupEvents.registry('gtceu:tag_prefix', event => {
 ```js
 ServerEvents.recipes(event => {
 event.recipes.gtceu.alloy_smelter('recipe_id')             
-            .inputItems('gtceu:wire_single.copper', 'gtceu:wire_single.nickel')
-            .outputItems('2x gtceu:wire_single.cupronickel')
+            .itemInputs('gtceu:wire_single.copper', 'gtceu:wire_single.nickel')
+            .itemOutputs('2x gtceu:wire_single.cupronickel')
             .duration(120)
             .EUt(16)
 })
 ```
+**Additional values**
+* .inputFluids('minecraft:water 100')
+* .outputFluids('minecraft:water 100')
+* .inputStress(32)
+* .rpm(8)
+* .chancedOutput('minecraft:dirt', 5000, 500) //('item_id', primary chance, addition chance per overclock) 5000 = 50%
