@@ -125,7 +125,28 @@ GTCEuStartupEvents.registry('gtceu:machine', event => {
                 .build())
             .workableCasingRenderer("gtceu:block/casings/solid/machine_casing_clean_stainless_steel",
                 "gtceu:block/multiblock/implosion_compressor", false)
-
+//Kinetic
+    if (GTCEU.isCreateLoaded()) {
+	event.create('test_simple_kinetic_machine', 'kinetic').recipeType('test_kinetic_recipe_type')
+		.tankScalingFunction(tier => 3200)
+		.tiers(GTValues.LV, GTValues.MV, GTValues.HV, GTValues.EV, GTValues.IV);
+        event.create('test_kinetic_multiblock', 'multiblock')
+                .rotationState(RotationState.NON_Y_AXIS)
+                .recipeType('test_kinetic_recipe_type')
+                .appearanceBlock(GTBlocks.CASING_STAINLESS_CLEAN)
+                .pattern(definition => FactoryBlockPattern.start()
+			.aisle("XXX", "XXX", "XXX")
+                        .aisle("XXX", "X#X", "XXX")
+                        .aisle("XXX", "XSX", "XXX")
+                        .where('S', Predicates.controller(Predicates.blocks(definition.get())))
+                        .where('X', Predicates.blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()).setMinGlobalLimited(14)
+                              .or(Predicates.autoAbilities(definition.getRecipeType()))
+                              .or(Predicates.abilities(PartAbility.INPUT_KINETIC).setExactLimit(1)))
+                        .where('#', Predicates.air())
+                        .build())
+               .workableCasingRenderer("gtceu:block/casings/solid/machine_casing_clean_stainless_steel",
+                    "gtceu:block/multiblock/implosion_compressor", false);
+    }
 
 })
 ```
