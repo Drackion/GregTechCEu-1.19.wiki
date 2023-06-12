@@ -148,7 +148,7 @@ StartupEvents.registry('block', event => {
 })
 ```
 
-###Custom Ore "Stone" Types
+### Custom Ore "Stone" Types
 ```js
 GTCEuStartupEvents.registry('gtceu:tag_prefix', event => {
    event.create('bedrock', 'ore')
