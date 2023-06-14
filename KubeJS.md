@@ -86,7 +86,8 @@ GTCEuStartupEvents.registry('gtceu:recipe_type', event => {
 	.setSound(GTSoundEntries.COOLING);
 
     if (GTCEu.isCreateLoaded()) {
-        event.create("test_kinetic_recipe_type", "kinetic") // name, category
+        event.create('test_kinetic_recipe_type')
+            .category('kinetic')
             .setMaxIOSize(3, 1, 2, 1) 
             .setSlotOverlay(false, false, GuiTextures.DUST_OVERLAY)
             .setSlotOverlay(true, false, GuiTextures.DUST_OVERLAY)
@@ -127,9 +128,11 @@ GTCEuStartupEvents.registry('gtceu:machine', event => {
                 "gtceu:block/multiblock/implosion_compressor", false)
 //Kinetic
     if (GTCEU.isCreateLoaded()) {
-	event.create('test_simple_kinetic_machine', 'kinetic').recipeType('test_kinetic_recipe_type')
+	event.create('test_simple_kinetic_machine', 'kinetic')
+                .recipeType('test_kinetic_recipe_type')
 		.tankScalingFunction(tier => 3200)
 		.tiers(GTValues.LV, GTValues.MV, GTValues.HV, GTValues.EV, GTValues.IV);
+
         event.create('test_kinetic_multiblock', 'multiblock')
                 .rotationState(RotationState.NON_Y_AXIS)
                 .recipeType('test_kinetic_recipe_type')
