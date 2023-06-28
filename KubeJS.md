@@ -93,7 +93,7 @@ GTCEuStartupEvents.registry('gtceu:recipe_type', event => {
             .setSlotOverlay(true, false, GuiTextures.DUST_OVERLAY)
             .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, FillDirection.LEFT_TO_RIGHT)
             .setSound(GTSoundEntries.FIRE)
-            .setMaxConditions(1) // if you may add a rpm condition, it will help adjust JEI layout
+            .setMaxTooltip(5) // if you may add a rpm condition, it will help adjust JEI layout
     }
 })
 ```
