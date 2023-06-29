@@ -27,6 +27,12 @@ GTCEuStartupEvents.registry('gtceu:material', event => {
         .element(GTElements.get("test_element"))
         .color(0x2176ff).iconSet(GTMaterialIconSet.METALLIC)
         .flags(GTMaterialFlags.GENERATE_PLATE, GTMaterialFlags.GENERATE_ROD, GTMaterialFlags.GENERATE_FRAME)
+
+   event.create('andesite_alloy')
+        .ingot(1)
+        .components(GTMaterials.Andesite, 1, GTMaterials.Iron, 1)
+        .color(0x99B09F).iconSet(GTMaterialIconSet.DULL)
+        .flags(GTMaterialFlags.GENERATE_PLATE, GTMaterialFlags.GENERATE_GEAR, GTMaterialFlags.GENERATE_SMALL_GEAR)
 })
 ```
 **Material Flags**
