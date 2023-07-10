@@ -33,6 +33,8 @@ GTCEuStartupEvents.registry('gtceu:material', event => {
         .components(GTMaterials.Andesite, 1, GTMaterials.Iron, 1)
         .color(0x99B09F).iconSet(GTMaterialIconSet.DULL)
         .flags(GTMaterialFlags.GENERATE_PLATE, GTMaterialFlags.GENERATE_GEAR, GTMaterialFlags.GENERATE_SMALL_GEAR)
+
+   GTMaterials.Iron.addFlags(GTMaterialFlags.GENERATE_FRAME) //Adds flags to pre-existing GT materials
 })
 ```
 **Material Flags**
