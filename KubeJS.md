@@ -176,7 +176,6 @@ StartupEvents.registry('block', event => {
         .hardness(5)
         .requiresTool(true)
         .material('metal')
-        .model('kubejs:block/example_block')
 })
 ```
 
