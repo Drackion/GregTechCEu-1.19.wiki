@@ -168,7 +168,7 @@ StartupEvents.registry('block', event => {
     event.create('infinity_coil_block', 'gtceu:coil')
         .temperature(100)
         .level(0)
-        .energyDiscount(0)
+        .energyDiscount(1) //the default is 1
         .tier(10)
         .coilMaterial(GTMaterials.get('infinity'))
         .texture('kubejs:block/example_block')
