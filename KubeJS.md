@@ -82,16 +82,34 @@ GTCEuStartupEvents.registry('gtceu:material', event => {
 * WOOD
 * Custom Icon Sets
 
+### Adding To Pre-Existing Materials
+```js
+const $PropertyKey = Java.loadClass('com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey')
+const $OreProperty = Java.loadClass('com.gregtechceu.gtceu.api.data.chemical.material.properties.OreProperty')
+const $FluidPipeProperties = Java.loadClass('com.gregtechceu.gtceu.api.data.chemical.material.properties.FluidPipeProperties')
+const $WireProperties = Java.loadClass('com.gregtechceu.gtceu.api.data.chemical.material.properties.WireProperties')
+const $ToolStats = Java.loadClass('com.gregtechceu.gtceu.api.data.chemical.material.properties.ToolProperty')
+
+GTCEuStarupEvents.registry('gtceu:material', event => {
+    GTMaterials.HighOctaneGasoline.setProperty($PropertyKey.ORE, new $OreProperty(3, 4, true)) 
+    //OreProperty(Primary Output Multiplier, Byproduct Multiplier, Is Emissive)
+    GTMaterials.HighOctaneGasoline.setProperty($PropertyKey.FLUID_PIPE, new $FluidPipeProperties(6942000, 4500, true, true, true, true, 4))
+    //FluidPipeProperties(Max Fluid Temp, Fluid Throughput, Gas Proof, Acid Proof, Cryo Proof, Plasma Proof, Channels)
+    GTMaterials.Wood.setProperty($PropertyKey.WIRE, new $WireProperties(GTValues.V[GTValues.ULV], 69, 0, true))
+    //WireProperties(Voltage, Amperage, Eu Loss, Is Superconductor)
+})
+```
+
 ### Recipe Type Creation
 ```js
 GTCEuStartupEvents.registry('gtceu:recipe_type', event => {
-        event.create("test_recipe_type")
-                .category('test') //Used in the GTlib / LDlib Recipe type ui editor
-		.setEUIO("IN")
-		.setMaxIOSize(3, 4, 2, 0) //Min Input Slots, Max Output Slots, Min Fluid Input Slots, Max Fluid Input Slots
-		.setSlotOverlay(false, false, GuiTextures.SOLIDIFIER_OVERLAY)
+    event.create('test_recipe_type')
+        .category('test') //Used in the GTlib / LDlib ui editor
+        .setEUIO('in')
+        .setMaxIOSize(3, 4, 4, 3) //Max Item Inputs, Max Item Outputs, Max Fluid Inputs, Max Fluid Outputs
+        .setSlotOverlay(false, false, GuiTextures.SOLIDIFIER_OVERLAY)
 		.setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, FillDirection.LEFT_TO_RIGHT)
-	.setSound(GTSoundEntries.COOLING);
+	    .setSound(GTSoundEntries.COOLING);
 
     if (GTCEu.isCreateLoaded()) {
         event.create('test_kinetic_recipe_type')
@@ -110,16 +128,16 @@ GTCEuStartupEvents.registry('gtceu:recipe_type', event => {
 ```js
 GTCEuStartupEvents.registry('gtceu:machine', event => {
 //steam
-       event.create("test_simple_steam_machine", "steam").recipeType("test_recipe_type")
+    event.create('test_simple_steam_machine', 'steam', true) //(ID, type, Has High Pressure Varient)
+        .recipeType('test_recipe_type')
 //electric
-       event.create("test_electric", "simple")
-            .recipeType("test_recipe_type")
-            .tankScalingFunction(tier => 3200)
-            .tiers(GTValues.LV, GTValues.MV, GTValues.HV, GTValues.EV, GTValues.IV);
+    event.create('test_electric', 'simple', GTValues.LV, GTValues.MV, GTValues.HV, GTValues.EV, GTValues.IV) //(ID, Type, Voltage Teirs)
+        .recipeType('test_recipe_type')
+        .tankScalingFunction(tier => tier * 3200)
 //multi
-     event.create("test_simple_multiblock", "multiblock")
+     event.create('test_simple_multiblock', 'multiblock')
             .rotationState(RotationState.NON_Y_AXIS)
-            .recipeType("test_recipe_type")
+            .recipeType('test_recipe_type')
             .appearanceBlock(GTBlocks.CASING_STAINLESS_CLEAN)
             .pattern(definition => FactoryBlockPattern.start()
                 .aisle("BBB", "XXX", "XXX")
@@ -136,26 +154,25 @@ GTCEuStartupEvents.registry('gtceu:machine', event => {
                 "gtceu:block/multiblock/implosion_compressor", false)
 //Kinetic
     if (GTCEU.isCreateLoaded()) {
-	event.create('test_simple_kinetic_machine', 'kinetic')
-                .recipeType('test_kinetic_recipe_type')
-		.tankScalingFunction(tier => 3200)
-		.tiers(GTValues.LV, GTValues.MV, GTValues.HV, GTValues.EV, GTValues.IV);
+	    event.create('test_simple_kinetic_machine', 'kinetic', GTValues.LV, GTValues.MV, GTValues.HV, GTValues.EV, GTValues.IV)
+            .recipeType('test_kinetic_recipe_type', true, true)
+		    .tankScalingFunction(tier => tier * 3200)
 
         event.create('test_kinetic_multiblock', 'multiblock')
-                .rotationState(RotationState.NON_Y_AXIS)
-                .recipeType('test_kinetic_recipe_type')
-                .appearanceBlock(GTBlocks.CASING_STAINLESS_CLEAN)
-                .pattern(definition => FactoryBlockPattern.start()
+            .rotationState(RotationState.NON_Y_AXIS)
+            .recipeType('test_kinetic_recipe_type')
+            .appearanceBlock(GTBlocks.CASING_STAINLESS_CLEAN)
+            .pattern(definition => FactoryBlockPattern.start()
 			.aisle("XXX", "XXX", "XXX")
-                        .aisle("XXX", "X#X", "XXX")
-                        .aisle("XXX", "XSX", "XXX")
-                        .where('S', Predicates.controller(Predicates.blocks(definition.get())))
-                        .where('X', Predicates.blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()).setMinGlobalLimited(14)
-                              .or(Predicates.autoAbilities(definition.getRecipeType()))
-                              .or(Predicates.abilities(PartAbility.INPUT_KINETIC).setExactLimit(1)))
-                        .where('#', Predicates.air())
-                        .build())
-               .workableCasingRenderer("gtceu:block/casings/solid/machine_casing_clean_stainless_steel",
+            .aisle("XXX", "X#X", "XXX")
+            .aisle("XXX", "XSX", "XXX")
+            .where('S', Predicates.controller(Predicates.blocks(definition.get())))
+            .where('X', Predicates.blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()).setMinGlobalLimited(14)
+                .or(Predicates.autoAbilities(definition.getRecipeType()))
+                .or(Predicates.abilities(PartAbility.INPUT_KINETIC).setExactLimit(1)))
+            .where('#', Predicates.air())
+            .build())
+            .workableCasingRenderer("gtceu:block/casings/solid/machine_casing_clean_stainless_steel",
                     "gtceu:block/multiblock/implosion_compressor", false);
     }
 
@@ -197,20 +214,20 @@ GTCEuStartupEvents.registry('gtceu:tag_prefix', event => {
 ### Recipe Additions
 ```js
 ServerEvents.recipes(event => {
-event.recipes.gtceu.alloy_smelter('recipe_id')             
-            .itemInputs('gtceu:wire_single.copper', 'gtceu:wire_single.nickel')
-            .itemOutputs('2x gtceu:wire_single.cupronickel')
-            .duration(120)
-            .EUt(16)
+    event.recipes.gtceu.alloy_smelter('recipe_id')             
+        .itemInputs('gtceu:wire_single.copper', 'gtceu:wire_single.nickel')
+        .itemOutputs('2x gtceu:wire_single.cupronickel')
+        .duration(120)
+        .EUt(16)
 
-if (GTCEU.isCreateLoaded()) {
-	event.recipes.test_kinetic_recipe_type(mod_id:recipe_id) //'gtceu:test'
-		.itemInputs('minecraft:dirt')
-		.itemOutputs('minecraft:diamond')
-		.duration(100)
-		.EUt(24)
-		.rpm(8);
-}
+    if (GTCEU.isCreateLoaded()) {
+	    event.recipes.test_kinetic_recipe_type(mod_id:recipe_id) //'gtceu:test'
+		    .itemInputs('minecraft:dirt')
+		    .itemOutputs('minecraft:diamond')
+    		.duration(100)
+	    	.EUt(24)
+		    .rpm(8);
+    }
 })
 ```
 **Additional values**
