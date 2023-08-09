@@ -220,14 +220,12 @@ ServerEvents.recipes(event => {
         .duration(120)
         .EUt(16)
 
-    if (GTCEU.isCreateLoaded()) {
 	    event.recipes.test_kinetic_recipe_type(mod_id:recipe_id) //'gtceu:test'
 		    .itemInputs('minecraft:dirt')
 		    .itemOutputs('minecraft:diamond')
     		.duration(100)
 	    	.EUt(24)
 		    .rpm(8);
-    }
 })
 ```
 **Additional values**
