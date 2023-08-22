@@ -234,3 +234,4 @@ ServerEvents.recipes(event => {
 * .inputStress(32)
 * .rpm(8)
 * .chancedOutput('minecraft:dirt', 5000, 500) //('item_id', primary chance, addition chance per overclock) 5000 = 50%
+* .circuit(1) //adds a circuit to the recipe with the configuration of 1
