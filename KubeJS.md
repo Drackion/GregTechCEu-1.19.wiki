@@ -137,7 +137,7 @@ GTCEuStartupEvents.registry('gtceu:machine', event => {
 //multi
      event.create('test_simple_multiblock', 'multiblock')
             .rotationState(RotationState.NON_Y_AXIS)
-            .recipeType('test_recipe_type')
+            .recipeType('test_recipe_type') // or .recipeTypes( ) if you want to have the multi to have more than one recipe types
             .appearanceBlock(GTBlocks.CASING_STAINLESS_CLEAN)
             .pattern(definition => FactoryBlockPattern.start()
                 .aisle("BBB", "XXX", "XXX")
@@ -146,7 +146,7 @@ GTCEuStartupEvents.registry('gtceu:machine', event => {
                 .where('S', Predicates.controller(Predicates.blocks(definition.get())))
                 .where('B', Predicates.blocks("minecraft:stone"))
                 .where('X', Predicates.blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()).setMinGlobalLimited(5)
-                    .or(Predicates.autoAbilities(definition.getRecipeType())))
+                    .or(Predicates.autoAbilities(definition.getRecipeTypes())))
                 .where('M', Predicates.abilities(PartAbility.MUFFLER).setExactLimit(1))
                 .where('#', Predicates.air())
                 .build())
