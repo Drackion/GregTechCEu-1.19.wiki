@@ -229,8 +229,8 @@ ServerEvents.recipes(event => {
 })
 ```
 **Additional values**
-* .inputFluids(Fluid.of('minecraft:water'))
-* .outputFluids(Fluid.of('minecraft:water'))
+* .inputFluids(Fluid.of('minecraft:water', 1000))
+* .outputFluids(Fluid.of('minecraft:water', 144))
 * .inputStress(32)
 * .rpm(8)
 * .chancedOutput(Item.of('minecraft:dirt', 1), 5000, 500) //('item_id', count, primary chance, addition chance per overclock) 5000 = 50%
